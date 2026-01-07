@@ -22,6 +22,10 @@ body {
 .header {
     display: flex;
     border-bottom: 1px solid #E7E9FC;
+    box-shadow: 0 1px 6px 0 rgba(46, 47, 66, 0.08),
+    0 1px 1px 0 rgba(46, 47, 66, 0.16),
+    0 2px 1px 0 rgba(46, 47, 66, 0.08);
+    background-color: #FFFFFF;
 }
 
 .header-nav,
@@ -55,12 +59,18 @@ body {
     transition: transform 250ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+
+.link .current-link {
+    color: #404BBF;
+}
+
 .link:hover::after,
 .link:focus::after {
     transform: scaleX(1);
 }
 
-.link.current-link::after{
+
+.link .current-link::after {
     transform: scaleX(1);
 }
 
@@ -104,14 +114,13 @@ body {
 
 .link:hover,
 .link:focus {
-    color: #404bbf;
+    color: #404BBF;
 }
 
 .link-cont:hover,
 .link-cont:focus {
     color: #404bbf;
 }
-
 
 .link,
 .link-cont {
@@ -185,13 +194,13 @@ img {
     height: 56px;
     border: none;
     padding: 16px 32px;
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.15);
     transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .cta-btn:hover,
 .cta-btn:focus {
     background-color: #404BBF;
-
 }
 
 h1 {
@@ -282,7 +291,10 @@ h1 {
     display: block;
     max-width: 264px;
     border-radius: 0 0 4px 4px;
-    box-shadow: 0 2px 1px 0 rgba(46, 47, 66, 0.08), 0 1px 1px 0 rgba(46, 47, 66, 0.16), 0 1px 6px 0 rgba(46, 47, 66, 0.08);
+    box-shadow:
+            0 2px 1px 0 rgba(46, 47, 66, 0.08),
+            0 1px 1px 0 rgba(46, 47, 66, 0.16),
+            0 1px 6px 0 rgba(46, 47, 66, 0.08);
 }
 
 .team-info {
@@ -343,6 +355,10 @@ h1 {
 
 .scl-link {
     transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.scl-icon {
+    fill: #f4f4fd;
 }
 
 .scl-link:hover,
@@ -411,9 +427,7 @@ h1 {
     line-height: 1.5;
     letter-spacing: 0.02em;
     color: #f4f4fd;
-    padding-top: 40px;
-    padding-left: 32px;
-    padding-right: 32px;
+    padding: 40px 32px;
 }
 
 .portfolio-info {
