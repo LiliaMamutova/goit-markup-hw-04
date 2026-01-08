@@ -42,9 +42,18 @@ body {
 .link {
     position: relative;
     display: block;
+
+
 }
 
-.link::after {
+.link,
+.link-cont {
+    padding: 24px 0;
+    color: #434455;
+    transition: color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.link.current-link::after {
     width: 100%;
     height: 4px;
     background-color: #404BBF;
@@ -52,26 +61,27 @@ body {
 
     content: "";
     position: absolute;
-    bottom: 0;
+    bottom: -1px;
     left: 0;
+    /*transform: scaleX(0);*/
+    /*transition: transform 250ms cubic-bezier(0.4, 0, 0.2, 1);*/
 
-    transform: scaleX(0);
-    transition: transform 250ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 
-.link .current-link {
+.link.current-link {
+    position: relative;
     color: #404BBF;
 }
 
 .link:hover::after,
 .link:focus::after {
-    transform: scaleX(1);
+    /*transform: scaleX(1);*/
 }
 
 
-.link .current-link::after {
-    transform: scaleX(1);
+.link.current-link::after {
+    /*transform: scaleX(1);*/
 }
 
 .header-nav {
@@ -113,20 +123,11 @@ body {
 }
 
 .link:hover,
-.link:focus {
-    color: #404BBF;
-}
-
+.link:focus,
 .link-cont:hover,
-.link-cont:focus {
-    color: #404bbf;
-}
-
-.link,
-.link-cont {
-    padding: 24px 0;
-    color: #434455;
-    transition: color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+.link-cont:focus,
+.link.current-link {
+    color: #404BBF;
 }
 
 ul {
@@ -171,7 +172,7 @@ img {
     padding: 188px 0;
     background-image: linear-gradient(
     to bottom, rgba(46, 47, 66, 0.7), rgba(46, 47, 66, 0.7)
-    ), url("../images/people-office-1.png");
+    ), url("../images/people-office-opt.png");
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
@@ -484,7 +485,6 @@ footer {
 .footer-list-social-links {
     display: flex;
     gap: 16px;
-    margin-top: 16px;
 }
 
 .scl-link-footer:hover,
